@@ -24,7 +24,7 @@ class ResponsesSampler(SamplerBase):
     ):
         self.api_key_name = "OPENAI_API_KEY"
         assert os.environ.get("OPENAI_API_KEY"), "Please set OPENAI_API_KEY"
-        self.client = OpenAI()
+        self.client = OpenAI(base_url=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"))
         self.model = model
         self.system_message = system_message
         self.temperature = temperature

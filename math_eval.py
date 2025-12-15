@@ -14,6 +14,8 @@ from . import common
 from .common import ANSWER_PATTERN, HTML_JINJA, check_equality
 from .types import Eval, EvalResult, SamplerBase, SingleEvalResult
 
+from .utils import get_data_path
+
 QUERY_TEMPLATE = """
 Solve the following math problem step by step. The last line of your response should be of the form Answer: $ANSWER (without quotes) where $ANSWER is the answer to the problem.
 
@@ -31,9 +33,9 @@ class MathEval(Eval):
         n_repeats: int = 16,
         split: Literal["math_test", "math_500_test"] = "math_test",
     ):
-        df = pandas.read_csv(
-            f"https://openaipublic.blob.core.windows.net/simple-evals/{split}.csv"
-        )
+        url = f"https://openaipublic.blob.core.windows.net/simple-evals/{split}.csv"
+        # url = get_data_path(f"{split}.csv")
+        df = pandas.read_csv(url)
         examples = [row.to_dict() for _, row in df.iterrows()]
         if num_examples:
             assert n_repeats == 1, "n_repeats only supported for num_examples = None"

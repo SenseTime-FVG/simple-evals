@@ -20,6 +20,8 @@ from .common import (
 )
 from .types import Eval, EvalResult, SamplerBase, SingleEvalResult
 
+from .utils import get_data_path
+
 subject2category = {
     "abstract_algebra": "stem",
     "anatomy": "other",
@@ -87,6 +89,7 @@ class MMLUEval(Eval):
             url = f"https://openaipublic.blob.core.windows.net/simple-evals/mmlu_{language}.csv"
         else:
             url = "https://openaipublic.blob.core.windows.net/simple-evals/mmlu.csv"
+            # url = get_data_path("mmlu.csv")
         df = pandas.read_csv(url)
         examples = [row.to_dict() for _, row in df.iterrows()]
         if num_examples:

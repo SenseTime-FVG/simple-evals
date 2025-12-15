@@ -12,7 +12,7 @@ import pandas
 from . import common
 from .common import ANSWER_PATTERN_MULTICHOICE, HTML_JINJA, format_multichoice_question
 from .types import Eval, EvalResult, MessageList, SamplerBase, SingleEvalResult
-
+from .utils import get_data_path
 
 class GPQAEval(Eval):
     def __init__(
@@ -21,9 +21,9 @@ class GPQAEval(Eval):
         variant: str = "diamond",
         num_examples: int | None = None,  # restrict to a subset of the data for debugging
     ):
-        df = pandas.read_csv(
-            f"https://openaipublic.blob.core.windows.net/simple-evals/gpqa_{variant}.csv"
-        )
+        url = "https://openaipublic.blob.core.windows.net/simple-evals/gpqa_{variant}.csv"
+        # url = get_data_path(f"gpqa_{variant}.csv")
+        df = pandas.read_csv(url)
         examples = [row.to_dict() for _, row in df.iterrows()]
         rng = random.Random(0)
         if num_examples:

@@ -233,6 +233,12 @@ def main():
         "claude-3-haiku-20240307": ClaudeCompletionSampler(
             model="claude-3-haiku-20240307",
         ),
+        # qwen3
+        "qwen3": ChatCompletionSampler(
+            model="qwen3_1_30a3b",
+            system_message=OPENAI_SYSTEM_MESSAGE_API,
+            max_tokens=2048,
+        ),
     }
 
     if args.list_models:

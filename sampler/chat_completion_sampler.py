@@ -1,3 +1,4 @@
+import os
 import time
 from typing import Any
 
@@ -26,7 +27,7 @@ class ChatCompletionSampler(SamplerBase):
         max_tokens: int = 1024,
     ):
         self.api_key_name = "OPENAI_API_KEY"
-        self.client = OpenAI()
+        self.client = OpenAI(base_url=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"))
         # using api_key=os.environ.get("OPENAI_API_KEY")  # please set your API_KEY
         self.model = model
         self.system_message = system_message

@@ -10,6 +10,8 @@ import pandas
 from . import common
 from .types import Eval, EvalResult, SamplerBase, SingleEvalResult
 
+from .utils import get_data_path
+
 GRADER_TEMPLATE = """
 Your job is to look at a question, a gold target, and a predicted answer, and then assign a grade of either ["CORRECT", "INCORRECT", "NOT_ATTEMPTED"].
 First, I will give examples of each grade, and then you will grade a new example.
@@ -98,9 +100,9 @@ CHOICE_LETTER_TO_STRING = dict(zip(CHOICE_LETTERS, CHOICE_STRINGS))
 
 class SimpleQAEval(Eval):
     def __init__(self, grader_model: SamplerBase, num_examples: int | None = None, n_repeats: int = 1):
-        df = pandas.read_csv(
-            "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv"
-        )
+        # url = "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv"
+        url = get_data_path("simple_qa_test_set.csv")
+        df = pandas.read_csv(url)
         examples = [row.to_dict() for _, row in df.iterrows()]
         if num_examples:
             assert n_repeats == 1, "n_repeats only supported when max_examples = None"
@@ -158,7 +160,7 @@ class SimpleQAEval(Eval):
                 })
 
             # Run evaluation and collect results
-            results = common.map_with_progress(fn, self.examples)
+            results = common.map_with_progress(fn, self.examples, num_threads=16)
 
             # Aggregate metrics
             aggregate_metrics = {
